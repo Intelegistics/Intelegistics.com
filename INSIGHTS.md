@@ -4,6 +4,13 @@ The site is a static Vercel site with three server functions. No build step or n
 JavaScript dependency is required for deployment. Deploy the complete folder,
 including `lib`, `api` and `assets/insights`.
 
+The Vercel configuration enables extensionless URLs. The homepage is `/`,
+Insights is `/insights`, and other pages follow the same pattern. Existing
+`.html` addresses permanently redirect to the clean address. Both `/index` and
+`/index.html` redirect to `/`; trailing slashes are removed from other pages.
+Keep the actual HTML filenames in the deployment folder. Internal links and the
+photo preloader use clean URLs. Routing changes become active after deployment.
+
 ## Current edition
 
 `insights.html` contains the complete reconstructed report as accessible HTML,

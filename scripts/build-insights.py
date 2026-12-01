@@ -174,12 +174,12 @@ def build():
     base = (ROOT / 'about.html').read_text(encoding='utf-8')
     header = re.search(r'<header\b.*?</header>', base, re.S)[0]
     header = re.sub(r' aria-current="page"', '', header)
-    if 'href="insights.html"' not in header:
-        header = header.replace('<li><a class="nav-link" href="about.html">', '<li><a class="nav-link" href="insights.html">Insights</a></li>\n        <li><a class="nav-link" href="about.html">')
-    header = header.replace('href="insights.html"', 'href="insights.html" aria-current="page"')
+    if 'href="/insights"' not in header:
+        header = header.replace('<li><a class="nav-link" href="/about">', '<li><a class="nav-link" href="/insights">Insights</a></li>\n        <li><a class="nav-link" href="/about">')
+    header = header.replace('href="/insights"', 'href="/insights" aria-current="page"')
     footer = re.search(r'<footer\b.*?</footer>', base, re.S)[0]
-    if 'href="insights.html"' not in footer:
-        footer = footer.replace('<li><a href="about.html">', '<li><a href="insights.html">Insights</a></li>\n          <li><a href="about.html">')
+    if 'href="/insights"' not in footer:
+        footer = footer.replace('<li><a href="/about">', '<li><a href="/insights">Insights</a></li>\n          <li><a href="/about">')
     toc_html = ''.join(f'<li><a href="#{key}" data-insight-event="section_navigation" data-insight-label="{esc(label)}">{esc(label)}</a></li>' for key,label in toc)
     stats = ''.join(f'<div class="insight-stat"><dt>{esc(s["label"])}</dt><dd{" class=\"negative\"" if s.get("negative") else ""}>{esc(s["value"])}</dd><dd class="insight-stat-detail">{esc(s["detail"])}<small>{esc(s["source"])}</small></dd></div>' for s in DATA.get('stats',[]))
     kb = round(PDF.stat().st_size / 1024)
@@ -246,7 +246,7 @@ def build():
     <noscript><p class="archive-status">Browse and download previous editions from <a href="https://drive.google.com/drive/folders/1ONkUw6IOaDPPO5oaEi9CySq5jRMnmeyf">the Insights PDF collection</a>.</p></noscript>
   </div>
 </section>
-<section class="insight-consult"><div class="container"><div><h2>Put the insight into practice.</h2><p>Talk with Intelegistics about what these shifts mean for your business.</p></div><a class="btn btn-primary" href="contact.html" data-insight-event="insight_contact">Start a conversation</a></div></section>
+<section class="insight-consult"><div class="container"><div><h2>Put the insight into practice.</h2><p>Talk with Intelegistics about what these shifts mean for your business.</p></div><a class="btn btn-primary" href="/contact" data-insight-event="insight_contact">Start a conversation</a></div></section>
 </main>
 {footer}
 <script src="assets/js/main.js"></script>

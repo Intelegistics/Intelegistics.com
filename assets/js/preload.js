@@ -6,7 +6,7 @@
    through.
 
    How it works
-   - Finds the other pages from this page's own links (same-site .html links),
+   - Finds the other pages from this page's own links (same-site page links),
      fetches each page's HTML and reads its photo <img> tags. Nothing to
      maintain: add a photo to any page and it gets preloaded automatically.
    - Downloads two photos at a time at low priority, so it never competes
@@ -32,7 +32,7 @@
 
   var PHOTO_SELECTOR = 'img[src*="assets/img/photos/"]';
   var CONCURRENCY = 2;
-  var STORE_KEY = "itg_preload_v1";
+  var STORE_KEY = "itg_preload_v2";
 
   /* ---- session memory: pages already read + photos already fetched ---- */
   var mem = { pages: {}, imgs: {} };
@@ -44,7 +44,9 @@
   function pagePath(href) {
     var u = new URL(href, location.href);
     var p = u.pathname;
-    if (p.slice(-1) === "/") p += "index.html";
+    p = p.replace(/\.html$/, "");
+    if (p === "/index") p = "/";
+    else if (p.length > 1) p = p.replace(/\/$/, "");
     return { url: u.origin + p, path: p, origin: u.origin };
   }
 
@@ -62,8 +64,8 @@
     var p;
     try { p = pagePath(a.href); } catch (e) { return; }
     if (p.origin !== location.origin) return;
-    if (!/\.html$/.test(p.path)) return;
-    if (p.path === here || /\/404\.html$/.test(p.path) || seen[p.path]) return;
+    if (p.path !== "/" && !/^\/[^/.]+$/.test(p.path)) return;
+    if (p.path === here || p.path === "/404" || seen[p.path]) return;
     seen[p.path] = 1;
     pages.push(p);
   });
@@ -167,7 +169,10 @@
       rules.textContent = JSON.stringify({
         prefetch: [{
           source: "document",
-          where: { and: [{ href_matches: "/*.html" }, { not: { href_matches: "/api/*" } }] },
+          where: { and: [
+            { or: [{ href_matches: "/" }, { href_matches: "/about" }, { href_matches: "/contact" }, { href_matches: "/insights" }, { href_matches: "/refurbishing" }, { href_matches: "/return-logistics" }, { href_matches: "/value-add-services" }, { href_matches: "/what-we-handle" }] },
+            { not: { href_matches: "/api/*" } }
+          ] },
           eagerness: "moderate"
         }]
       });
