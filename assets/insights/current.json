@@ -1,0 +1,20 @@
+{
+  "slug": "africa-used-smartphone-market-2026-12",
+  "edition": "December 2026",
+  "date": "2026-12-01",
+  "reportDate": "November 2026",
+  "title": "Africa Used Smartphone Market Insights",
+  "subtitle": "Supply Corridors, Affordability & the 2027 Outlook",
+  "description": "Africa's smartphone market is resetting. Explore the used device opportunity, changing supply corridors, country priorities, compliance and the outlook for 2027 and 2028.",
+  "author": "Larry Worden",
+  "authorRole": "Founder & CEO, Intelegistics, Inc.",
+  "sourceFileName": "Dec 1st 2026 - Africa_Used_Phone_Market_Insights.pdf",
+  "pdf": "assets/insights/africa-used-smartphone-market-2026-12.pdf",
+  "cover": "assets/insights/africa-used-smartphone-market-2026-12.webp",
+  "stats": [
+    {"label":"Africa Q3 2026", "value":"−39%", "detail":"New phone shipments", "source":"Omdia · October 2026", "negative":true},
+    {"label":"Phones under $100", "value":"−34%", "detail":"Q2 2026 shipments", "source":"Omdia · August 2026", "negative":true},
+    {"label":"Africa average selling price", "value":"$202", "detail":"Up $41 year on year", "source":"Omdia · Q2 2026"},
+    {"label":"Entry phone cost", "value":"76%", "detail":"Of monthly income", "source":"GSMA · Poorest 40%, SSA"}
+  ]
+}

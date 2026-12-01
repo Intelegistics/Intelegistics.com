@@ -15,6 +15,7 @@
  */
 
 const BOT_RE = /bot|crawl|spider|slurp|archiver|facebookexternalhit|embedly|preview|headless|phantom|lighthouse|pagespeed|pingdom|uptime|monitor|curl|wget|python-requests|go-http-client|axios|node-fetch/i;
+const INSIGHT_ACTIONS = new Set(["pdf_download", "pdf_view", "section_navigation", "section_view", "reading_progress", "archive_navigation", "archive_folder_open", "archive_search", "insight_contact"]);
 
 export async function POST(request) {
   const h = request.headers;
@@ -38,6 +39,8 @@ export async function POST(request) {
   if (!b || typeof b !== "object" || Array.isArray(b)) b = {};
 
   const ip = (h.get("x-real-ip") || (h.get("x-forwarded-for") || "").split(",")[0] || "").trim();
+  const isAction = b.event === "action" && INSIGHT_ACTIONS.has(b.action);
+  if (b.event === "action" && !isAction) return done();
   const event = b.event === "exit" ? "exit" : "load";
   const { device, os, browser } = parseUA(ua, Number(b.touch) || 0);
 
@@ -54,12 +57,23 @@ export async function POST(request) {
     screen: str(b.screen, 20),
     tz: str(b.tz, 64),
     lang: str(b.lang, 35),
-    ref: str(b.ref, 500),
-    url: str(b.url, 500),
+    ref: str(isAction ? b.url : b.ref, 500),
+    url: isAction ? activityURL(b, request.url) : str(b.url, 500),
     event,
     duration: event === "exit" ? Math.max(0, Math.min(86400, Math.round(Number(b.duration) || 0))) : "",
     vid: str(b.vid, 40),
   };
+
+  if (isAction) {
+    // Extra fields support richer Sheet versions. Existing Apps Script versions
+    // still receive a normal load row with an explicit action in the URL column.
+    row.action = b.action;
+    row.label = str(b.label, 160);
+    row.target = str(b.target, 500);
+    row.issue = str(b.issue, 120);
+    row.origin = str(b.origin, 30);
+    row.pageVid = str(b.pageVid, 40);
+  }
 
   try {
     const res = await fetch(target, {
@@ -86,6 +100,22 @@ export function GET() {
 
 function str(v, max) {
   return typeof v === "string" ? v.trim().slice(0, max) : "";
+}
+
+function activityURL(b, base) {
+  try {
+    const url = new URL(str(b.target, 500) || str(b.url, 500), base);
+    if (!/^https?:$/.test(url.protocol)) return str(b.url, 500);
+    url.hash = new URLSearchParams({
+      insight_event: b.action,
+      issue: str(b.issue, 100),
+      label: str(b.label, 120),
+      ...(b.origin ? {source:str(b.origin,30)} : {}),
+    }).toString();
+    return url.href.slice(0, 500);
+  } catch {
+    return str(b.url, 500);
+  }
 }
 
 // Vercel percent-encodes non-ASCII city names (RFC 3986).

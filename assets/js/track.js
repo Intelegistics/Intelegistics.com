@@ -3,7 +3,8 @@
    Sends a "load" beacon when a page is viewed and an "exit" beacon with
    time on page when the visitor leaves or hides the tab. Beacons go to
    /api/track on this site; that Vercel function adds IP and location and
-   forwards the row to the Google Sheet. No cookies are set.
+   forwards the row to the Google Sheet. Insights actions share this endpoint.
+   No cookies are set.
 
    To stop logging your own visits on a browser, open any page once with
    ?notrack=1 (undo with ?notrack=0). */
@@ -54,7 +55,7 @@
       if (navigator.sendBeacon && navigator.sendBeacon(ENDPOINT, body)) return;
     } catch (e) {}
     try {
-      fetch(ENDPOINT, { method: "POST", body: body, keepalive: true, credentials: "omit" });
+      fetch(ENDPOINT, { method: "POST", body: body, keepalive: true, credentials: "omit" }).catch(function () {});
     } catch (e) {}
   }
 
@@ -71,6 +72,23 @@
 
   newView();
   sendLoad();
+
+  // Actions use their own row ID so they cannot overwrite this page's exit time.
+  // /api/track keeps the existing Sheet's load/exit contract and labels action URLs.
+  window.IntelegisticsTracker = {
+    track: function (action, details) {
+      details = details || {};
+      var d = payload("action");
+      d.pageVid = viewId;
+      d.vid = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2,10);
+      d.action = action;
+      d.label = details.label || "";
+      d.target = details.target || "";
+      d.issue = details.issue || "";
+      d.origin = details.origin || "";
+      send(d);
+    }
+  };
 
   document.addEventListener("visibilitychange", function () {
     if (document.visibilityState === "hidden") sendExit();
