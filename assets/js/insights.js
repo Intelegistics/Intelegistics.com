@@ -86,7 +86,10 @@
       item.className = "archive-item";
       var copy = document.createElement("div");
       var title = document.createElement("h3");
+      // "December - 2026 - Title.pdf" shows as "Title"; the date is listed underneath.
       var name = file.name.replace(/\.pdf$/i,"").replace(/_/g," ");
+      var titled = file.date ? name.replace(/^\s*(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\s*[-–—]\s*20\d{2}\s*[-–—]\s*/i,"") : name;
+      if (titled.trim()) name = titled;
       title.textContent = name;
       var meta = document.createElement("p");
       var date = file.date ? new Date(file.date + "T12:00:00Z").toLocaleDateString("en-US",{month:"long",year:"numeric",timeZone:"UTC"}) + " · " : "";

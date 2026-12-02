@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Upload an Insight | Intelegistics</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="same-origin">
+  <meta name="theme-color" content="#0f141b">
+  <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/exo-2-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/admin.css">
+</head>
+<body class="admin-page">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header is-solid">
+  <div class="container nav">
+    <a class="brand" href="/" aria-label="Intelegistics home"><img src="/assets/img/logo.png" alt="Intelegistics" width="188" height="58"></a>
+    <div class="admin-nav">
+      <a class="nav-link" href="/insights" target="_blank" rel="noopener">View Insights</a>
+      <button class="btn btn-ghost btn-sm" id="sign-out" type="button" hidden>Sign out</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-hero admin-hero">
+  <div class="texture-grid"></div>
+  <svg class="page-hero-orbit" viewBox="0 0 600 600" aria-hidden="true">
+    <defs><linearGradient id="ph-ad-r" x1="0" x2="1"><stop offset="0" stop-color="#8b95a3" stop-opacity=".2"/><stop offset=".5" stop-color="#e9edf2" stop-opacity=".8"/><stop offset="1" stop-color="#ff4b4f"/></linearGradient></defs>
+    <g fill="none" stroke="rgba(201,212,228,.16)">
+      <circle cx="300" cy="300" r="190"/>
+      <ellipse cx="300" cy="300" rx="140" ry="190"/><ellipse cx="300" cy="300" rx="80" ry="190"/><ellipse cx="300" cy="300" rx="22" ry="190"/>
+      <ellipse cx="300" cy="300" rx="190" ry="16"/><ellipse cx="300" cy="235" rx="178" ry="14"/><ellipse cx="300" cy="365" rx="178" ry="14"/>
+      <ellipse cx="300" cy="175" rx="140" ry="11"/><ellipse cx="300" cy="425" rx="140" ry="11"/>
+    </g>
+    <ellipse cx="300" cy="300" rx="292" ry="78" transform="rotate(-17 300 300)" fill="none" stroke="url(#ph-ad-r)" stroke-width="2.5"/>
+  </svg>
+  <div class="container">
+    <span class="eyebrow">Insights admin</span>
+    <h1>Add a PDF to the <span class="text-red">Insights archive.</span></h1>
+    <p class="lead">Files uploaded here are saved to the Insights Google Drive folder and appear under Previous Insights on the website within a few minutes.</p>
+  </div>
+</section>
+
+<section class="section admin-section">
+  <div class="container">
+
+    <p class="admin-loading" id="loading-view" role="status">Checking sign-in&hellip;</p>
+
+    <!-- Sign in -->
+    <div class="form-card admin-signin" id="signin-view" hidden>
+      <div class="icon-tile"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+      <h2>Sign in</h2>
+      <p class="muted">Use the uploader username and password.</p>
+      <form id="signin-form" novalidate>
+        <div class="field"><label for="signin-user">Username</label><input id="signin-user" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required maxlength="200"></div>
+        <div class="field">
+          <label for="signin-pass">Password</label>
+          <div class="password-field">
+            <input id="signin-pass" name="password" type="password" autocomplete="current-password" required maxlength="500">
+            <button class="password-toggle" type="button" aria-controls="signin-pass" aria-pressed="false">Show</button>
+          </div>
+        </div>
+        <button class="btn btn-primary admin-wide" type="submit">Sign in <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+        <p class="form-status" id="signin-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+
+    <!-- Upload -->
+    <div class="admin-grid" id="upload-view" hidden>
+      <div class="form-card admin-card">
+
+        <form id="upload-form" novalidate>
+          <h2>Upload a PDF</h2>
+
+          <div class="admin-step">
+            <span class="admin-step-num" aria-hidden="true">1</span>
+            <div class="admin-step-body">
+              <h3>Choose the PDF</h3>
+              <div class="dropzone" id="dropzone">
+                <input class="sr-only" id="file-input" name="file" type="file" accept="application/pdf,.pdf">
+                <div class="dropzone-empty" id="dropzone-empty">
+                  <svg class="dropzone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3-3 3 3"/></svg>
+                  <p><strong>Drag a PDF here</strong><span>or</span></p>
+                  <label class="btn btn-ghost btn-sm" for="file-input">Choose a file</label>
+                  <p class="dropzone-hint" id="size-hint">PDF only, up to 20 MB</p>
+                </div>
+                <div class="dropzone-file" id="dropzone-file" hidden>
+                  <span class="file-badge" aria-hidden="true">PDF</span>
+                  <div class="file-meta"><strong id="file-name"></strong><span id="file-size"></span></div>
+                  <label class="file-change" for="file-input">Change</label>
+                </div>
+              </div>
+              <p class="field-error" id="file-error" role="alert" hidden></p>
+            </div>
+          </div>
+
+          <div class="admin-step">
+            <span class="admin-step-num" aria-hidden="true">2</span>
+            <div class="admin-step-body">
+              <h3>Name it</h3>
+              <div class="form-grid">
+                <div class="field"><label for="f-month">Month <span class="req">*</span></label><select id="f-month" name="month" required></select></div>
+                <div class="field"><label for="f-year">Year <span class="req">*</span></label><select id="f-year" name="year" required></select></div>
+                <div class="field field--full">
+                  <label for="f-title">Title <span class="req">*</span></label>
+                  <input id="f-title" name="title" required maxlength="140" autocomplete="off" placeholder="e.g. Africa Used Smartphone Market Insights" aria-describedby="title-help">
+                  <p class="field-help" id="title-help">The characters / \ : * ? " &lt; &gt; | are left out automatically.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="admin-step">
+            <span class="admin-step-num" aria-hidden="true">3</span>
+            <div class="admin-step-body">
+              <h3>Check and upload</h3>
+              <div class="name-preview" aria-live="polite">
+                <span class="name-preview-label">Saved in Google Drive as</span>
+                <code id="name-preview">&nbsp;</code>
+                <span class="name-preview-site" id="site-preview"></span>
+              </div>
+
+              <div class="replace-prompt" id="replace-prompt" role="alertdialog" aria-labelledby="replace-title" hidden>
+                <p id="replace-title"><strong>That name is already in the archive.</strong> Replace the existing PDF with this one? The old copy goes to the Google Drive trash.</p>
+                <div class="replace-actions">
+                  <button class="btn btn-primary btn-sm" id="replace-yes" type="button">Replace it</button>
+                  <button class="btn btn-ghost btn-sm" id="replace-no" type="button">Keep the existing PDF</button>
+                </div>
+              </div>
+
+              <div class="upload-progress" id="upload-progress" hidden><span></span></div>
+              <div class="form-foot">
+                <p class="form-note">Anyone can view and download files in this folder from the Insights page.</p>
+                <button class="btn btn-primary" id="upload-button" type="submit">Upload to Google Drive <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+              </div>
+              <p class="form-status" id="upload-status" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+        </form>
+
+        <div class="upload-done" id="done-view" hidden tabindex="-1">
+          <div class="icon-tile"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
+          <h2>Uploaded</h2>
+          <p><code id="done-name"></code></p>
+          <p class="muted" id="done-detail">It&rsquo;s in the Insights folder and will show on the Insights page within about 5 minutes.</p>
+          <div class="btn-row">
+            <button class="btn btn-primary" id="upload-another" type="button">Upload another</button>
+            <a class="btn btn-ghost" id="done-drive" href="#" target="_blank" rel="noopener">View in Google Drive</a>
+            <a class="btn btn-ghost" href="/insights#archive" target="_blank" rel="noopener">Open Insights</a>
+          </div>
+        </div>
+      </div>
+
+      <aside class="admin-aside" aria-label="Upload help">
+        <div class="admin-panel">
+          <h3>Naming format</h3>
+          <p class="format-chips"><span>Month</span><i>-</i><span>Year</span><i>-</i><span>Title</span></p>
+          <p class="muted">The name is built from the Month, Year and Title you choose, so the PDF&rsquo;s own file name doesn&rsquo;t matter. If it already contains a month and year, they&rsquo;re filled in for you.</p>
+          <p class="muted">On the Insights page the edition shows its title with the month and year underneath.</p>
+        </div>
+        <div class="admin-panel">
+          <div class="admin-panel-head"><h3>In the archive</h3><a href="https://drive.google.com/drive/folders/1ONkUw6IOaDPPO5oaEi9CySq5jRMnmeyf" target="_blank" rel="noopener">Open folder</a></div>
+          <ul class="mini-archive" id="mini-archive" aria-live="polite"></ul>
+          <p class="mini-archive-status" id="mini-archive-status">Loading&hellip;</p>
+        </div>
+      </aside>
+    </div>
+
+  </div>
+</section>
+
+</main>
+<footer class="site-footer admin-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <span>&copy; <span data-year>2026</span> Intelegistics, Inc.</span>
+      <span>Insights uploader</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/admin-upload.js" defer></script>
+</body>
+</html>

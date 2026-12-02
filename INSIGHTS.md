@@ -1,6 +1,7 @@
 # Insights maintenance
 
-The site is a static Vercel site with three server functions. No build step or new
+The site is a static Vercel site with four server functions (the fourth, `api/admin.js`,
+backs the Insights uploader; see `ADMIN-UPLOAD.md`). No build step or new
 JavaScript dependency is required for deployment. Deploy the complete folder,
 including `lib`, `api` and `assets/insights`.
 
@@ -61,8 +62,10 @@ never goes to the browser. The official API paginates; without it the public
 embedded listing is best effort and can change or limit the number of files.
 Neither option reads private files or requires visitors to sign in.
 
-Suggested filename: `2026-11 - Newsletter Title.pdf`. Issue dates are read from
-filenames such as `2026-11`, `November 2026` or `Dec 1st 2026`. Missing dates are
+Use the uploader at `/admin/upload` (see `ADMIN-UPLOAD.md`). It names files
+`Month - Year - Title.pdf`, e.g. `December - 2026 - Newsletter Title.pdf`; the archive
+shows the title with the month and year beneath it. Issue dates are also read from
+older filenames such as `2026-11`, `November 2026` or `Dec 1st 2026`. Missing dates are
 not invented. API results fall back to modified date for sorting only.
 
 `GET /api/insight-download?id=...` checks membership in this folder before
