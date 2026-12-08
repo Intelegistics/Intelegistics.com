@@ -7,24 +7,39 @@
    No cookies are set.
 
    To stop logging your own visits on a browser, open any page once with
-   ?notrack=1 (undo with ?notrack=0). */
+   ?notrack=1 (undo with ?notrack=0).
+
+   QR codes: printed codes point to /q/<source> (see QR-CODES.md), which
+   redirects to the home page with ?qr=<source>. The load row keeps that tag
+   in its URL, then the tag is removed from the address bar so a copied or
+   bookmarked link is not counted as another scan. */
 (function () {
   "use strict";
 
   var ENDPOINT = "/api/track";
 
-  if (!/^https?:$/.test(location.protocol)) return;   // local file previews
-  if (navigator.webdriver) return;                      // automated browsers
+  // Remove the QR tag from the address bar (the logged URL keeps it).
+  function clearQRTag() {
+    try {
+      var u = new URL(location.href);
+      if (!u.searchParams.has("qr")) return;
+      u.searchParams.delete("qr");
+      history.replaceState(history.state, "", u.pathname + u.search + u.hash);
+    } catch (e) {}
+  }
+
+  if (!/^https?:$/.test(location.protocol)) return;               // local file previews
+  if (navigator.webdriver) { clearQRTag(); return; }              // automated browsers
 
   // Owner opt-out, remembered per browser.
   try {
     var q = new URLSearchParams(location.search).get("notrack");
     if (q === "1") localStorage.setItem("itg_notrack", "1");
     if (q === "0") localStorage.removeItem("itg_notrack");
-    if (localStorage.getItem("itg_notrack") === "1") return;
+    if (localStorage.getItem("itg_notrack") === "1") { clearQRTag(); return; }
   } catch (e) { /* storage blocked — keep tracking */ }
 
-  var start, viewId, exited;
+  var start, viewId, exited, pageURL;
 
   function newView() {
     start = Date.now();
@@ -32,6 +47,7 @@
       ? crypto.randomUUID()
       : Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
     exited = false;
+    pageURL = location.href;   // captured before the QR tag is cleared, so load and exit rows match
   }
 
   function payload(event) {
@@ -40,7 +56,7 @@
     return {
       event: event,
       vid: viewId,
-      url: location.href,
+      url: event === "action" ? location.href : pageURL,
       ref: document.referrer || "",
       screen: (screen.width || 0) + "x" + (screen.height || 0),
       tz: tz,
@@ -72,6 +88,7 @@
 
   newView();
   sendLoad();
+  clearQRTag();
 
   // Actions use their own row ID so they cannot overwrite this page's exit time.
   // /api/track keeps the existing Sheet's load/exit contract and labels action URLs.
