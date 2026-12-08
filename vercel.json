@@ -3,7 +3,9 @@
   "trailingSlash": false,
   "redirects": [
     { "source": "/index.html", "destination": "/", "permanent": true },
-    { "source": "/index", "destination": "/", "permanent": true }
+    { "source": "/index", "destination": "/", "permanent": true },
+    { "source": "/q", "destination": "/?qr=direct", "permanent": false },
+    { "source": "/q/:src", "destination": "/?qr=:src", "permanent": false }
   ],
   "headers": [
     {
